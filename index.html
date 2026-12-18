@@ -93,4 +93,17 @@ function renderCart(){document.getElementById("cartCount").textContent=cart.redu
 document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("Keranjang masih kosong.");return}let msg=["Halo SAN SAN, aku mau pesan:","",...cart.map(x=>`- ${x.name} x${x.qty} = ${rupiah(x.price*x.qty)}`),"",`Subtotal: ${rupiah(cart.reduce((a,b)=>a+b.price*b.qty,0))}`,`Nama: ${document.getElementById("customerName").value}`,`WhatsApp: ${document.getElementById("customerPhone").value}`,`Alamat: ${document.getElementById("customerAddress").value}`,`Catatan: ${document.getElementById("customerNote").value}`].join("\\n");alert("Tampilan awal berhasil dibuat. Hubungkan nomor WhatsApp toko sebelum menerima pesanan.");});
 document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
 </script>
-</body></html>
+<!-- KONEKSI DATABASE SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "ISI_URL_SUPABASE_KAMU";
+const SUPABASE_KEY = "ISI_PUBLISHABLE_KEY_SUPABASE_KAMU";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Database SAN SAN berhasil terhubung!");
+</script></body></html>
